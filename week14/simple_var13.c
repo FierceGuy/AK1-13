@@ -1,9 +1,8 @@
-// Глава 4 (раздел 4.4), вариант 13
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-// Функция записи строк в файл
+//Функция записи строк в файл
 void wwod(char *path, char *regim) {
 	FILE *f;
 	char buf[256];
@@ -22,7 +21,7 @@ void wwod(char *path, char *regim) {
 			break;
 		}
 
-		// Убираем символ Enter ('\n'), который захватывает fgets
+		//Убираем символ Enter ('\n'), который захватывает fgets
 		len = strlen(buf);
 		if (len > 0 && buf[len - 1] == '\n') {
 			buf[len - 1] = '\0';
@@ -36,7 +35,7 @@ void wwod(char *path, char *regim) {
 	fclose(f);
 }
 
-// Функция вывода содержимого файла
+//Функция вывода содержимого файла
 void wiwod(char *path, char *regim) {
 	FILE *f;
 	char buf[256];
@@ -52,7 +51,7 @@ void wiwod(char *path, char *regim) {
 	fclose(f);
 }
 
-// Функция проверки слова на симметричность (1 - да, 0 - нет)
+//Функция проверки слова на симметричность (1 - да, 0 - нет)
 int simmetrichnoe(char *slovo) {
 	int i, len;
 	len = strlen(slovo);
@@ -61,8 +60,8 @@ int simmetrichnoe(char *slovo) {
 		return 0;
 	}
 
-	// Если слова из 1 буквы не нужно считать симметричными,
-	// можно добавить: if (len == 1) return 0;
+	//Если слова из 1 буквы не нужно считать симметричными,
+	//можно добавить: if (len == 1) return 0;
 	for (i = 0; i < len / 2; i++) {
 		if (slovo[i] != slovo[len - 1 - i]) {
 			return 0;
@@ -91,7 +90,7 @@ void sozdat_vtoroy_fayl(char *path, char *path2) {
 		return;
 	}
 
-	// Читаем первый файл построчно и разбиваем строки на слова
+	//Читаем первый файл построчно и разбиваем строки на слова
 	while (fgets(buf, sizeof(buf), f) != NULL) {
 		slovo = strtok(buf, " ,.!?;:\t\n\r-\"()");
 		while (slovo != NULL) {
@@ -109,7 +108,7 @@ void sozdat_vtoroy_fayl(char *path, char *path2) {
 	printf("Второй файл создан. Найдено симметричных слов: %d\n", kol);
 }
 
-// Поиск самого длинного и самого короткого слова во втором файле
+//Поиск самого длинного и самого короткого слова во втором файле
 void poisk_min_max(char *path2) {
 	FILE *f;
 	char slovo[256];
