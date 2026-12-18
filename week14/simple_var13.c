@@ -60,8 +60,7 @@ int simmetrichnoe(char *slovo) {
 		return 0;
 	}
 
-	//Если слова из 1 буквы не нужно считать симметричными,
-	//можно добавить: if (len == 1) return 0;
+	//вдруг слова из 1 буквы не следует считать симметричными
 	for (i = 0; i < len / 2; i++) {
 		if (slovo[i] != slovo[len - 1 - i]) {
 			return 0;
